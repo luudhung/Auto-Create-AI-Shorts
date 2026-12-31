@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="vi" translate="no">
+  <head>
+    <script src="/web/theme-mode.js"></script>
+    <meta charset="utf-8" />
+    <meta name="google" content="notranslate" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nhịp Clip AI</title>
+    <link href="/web/nhip-clip.png" rel="icon" />
+    <link href="/web/shared.css" rel="stylesheet" />
+    <link href="/web/desktop.css" rel="stylesheet" />
+    <link href="/web/app-layout.css" rel="stylesheet" />
+    <link href="/web/theme.css" rel="stylesheet" />
+    <link href="/web/clip-ai.css" rel="stylesheet" />
+    <link href="/web/i18n.css" rel="stylesheet" />
+    <script src="/web/i18n.js" defer></script>
+    <link rel="stylesheet" href="/web/dark-clip.css" />
+    <link rel="stylesheet" href="/web/theme-switch.css" />
+  </head>
+  <body class="clip-desktop">
+    <aside class="app-sidebar" aria-label="Thanh điều hướng">
+      <a class="logo clip-brand" href="#nganh-hang" aria-label="AI tạo clip">
+        <img src="/web/nhip-clip.png" width="48" height="48" alt="" />
+        <span class="brand-copy"><strong>Nhịp Clip AI</strong></span>
+      </a>
+      <nav class="tab-chinh" id="clip-navigation" aria-label="AI tạo clip">
+        <button data-view="industries" type="button" aria-label="Ngành hàng"
+          ><span class="clip-nav-mark" aria-hidden="true">✦</span><span>Ngành hàng</span></button
+        >
+        <button data-view="style" type="button" aria-label="Học phong cách">
+          <span class="clip-nav-mark" aria-hidden="true">◩</span><span>Học phong cách</span>
+        </button>
+        <button data-view="orders" type="button" aria-label="Ra lệnh">
+          <span class="clip-nav-mark" aria-hidden="true">✎</span><span>Ra lệnh</span>
+        </button>
+        <button data-view="schedule" type="button" aria-label="Lịch tự động"
+          ><span class="clip-nav-mark" aria-hidden="true">◷</span><span>Lịch tự động</span></button
+        >
+        <button data-view="scripts" type="button" aria-label="Kịch bản AI"
+          ><span class="clip-nav-mark" aria-hidden="true">▤</span><span>Kịch bản AI</span></button
+        >
+        <button data-view="history" type="button" aria-label="Clip và bài đăng"
+          ><span class="clip-nav-mark" aria-hidden="true">▻</span
+          ><span>Clip và bài đăng</span></button
+        >
+        <button data-view="channels" type="button" aria-label="Tổng hợp kênh"
+          ><span class="clip-nav-mark" aria-hidden="true">⊞</span><span>Tổng hợp kênh</span></button
+        >
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span>Lịch chạy trên máy tính</div>
+    </aside>
+    <header class="dau">
+      <div class="page-context"><span id="page-title">Ngành hàng</span></div>
+      <div class="dau-phai">
+        <button type="button" class="nut nho" id="clip-settings-open">Thiết lập clip AI</button>
+        <button type="button" class="nut nho app-exit" id="app-exit">Thoát ứng dụng</button>
+      </div>
+    </header>
+    <main class="clip-studio" id="tab-clip-ai">
+      <section class="clip-hero" aria-labelledby="clip-title">
+        <div>
+          <h1 id="clip-title">Clip AI tự động</h1>
+          <p>Nghiên cứu một chủ đề mỗi khung giờ, dựng clip và đăng lên các kênh đã chọn.</p>
+        </div>
+      </section>
+      <div class="clip-accounts" id="clip-accounts" aria-live="polite"></div>
+      <p id="clip-notice" class="clip-notice" role="status" hidden></p>
+      <section id="clip-industries">
+        <div class="clip-section-head"
+          ><h2>Lịch theo ngành hàng</h2>
+          <button type="button" id="clip-new" class="nut chinh">Thêm ngành hàng</button>
+        </div>
+        <div class="clip-cards" id="clip-niches"></div>
+      </section>
+      <section id="clip-style" hidden>
+        <div class="clip-section-head"><h2>Học từ video mẫu</h2></div>
+        <div id="clip-style-empty" class="clip-empty" hidden>
+          <p>Tạo ngành hàng để lưu phong cách riêng cho các clip của ngành đó.</p>
+          <button class="nut" type="button" data-style-create>Thêm ngành hàng</button>
+        </div>
+        <div id="clip-style-pane" class="clip-style-pane" hidden>
+          <form id="clip-learn-form" class="clip-form clip-card">
+            <label>Ngành hàng<select name="nganh" class="o-nhap" required></select></label>
+            <p class="clip-muted" id="clip-learn-ai"></p>
+            <label class="clip-sample-drop">
+              <strong>Chọn hoặc kéo video vào đây</strong>
+              <span>1–3 video · Tối đa 10 phút mỗi video · Tổng dung lượng 1 GB</span>
+              <input
+                type="file"
+                name="mau"
+                accept=".mp4,.mov,.mkv,.webm,.avi,.m4v"
+                multiple
+                required
+              />
+            </label>
+            <p class="clip-muted" id="clip-sample-list"></p>
+            <label
+              >Lời nhắc cho lần học này
+              <textarea
+                name="prompt"
+                rows="4"
+                class="o-nhap"
+                maxlength="1500"
+                placeholder="Ví dụ Chỉ học cách dựng vật thể 3D và chữ chạy, giữ chủ đề của ngành hàng."
+              ></textarea>
+            </label>
+            <p class="clip-muted"
+              >AI nhận khung hình, mốc chuyển cảnh và lời thoại nhận diện được. Mỗi lần học cập nhật
+              cùng một sổ tay của ngành.</p
+            >
+            <div class="clip-actions">
+              <button class="nut chinh" type="submit">Học video mẫu</button>
+              <button class="nut" id="clip-style-trial" type="button" hidden>Làm thử clip</button>
+            </div>
+            <div id="clip-style-status" class="clip-muted" role="status"></div>
+          </form>
+          <div class="clip-card clip-guide">
+            <div class="clip-section-head"
+              ><h3>Sổ tay phong cách</h3>
+              <a class="nut nho" id="clip-download-md" download="phong-cach.md" hidden
+                >Tải Markdown</a
+              >
+            </div>
+            <details class="clip-guide-import">
+              <summary>Nhập sổ tay có sẵn</summary>
+              <form class="clip-form" id="clip-guide-import">
+                <label>
+                  Tệp Markdown hoặc văn bản
+                  <input class="o-nhap" type="file" name="markdown" accept=".md,.markdown,.txt" />
+                </label>
+                <label>
+                  Hoặc dán sổ tay
+                  <textarea
+                    class="o-nhap"
+                    name="paste"
+                    rows="5"
+                    maxlength="18000"
+                    placeholder="# Tên sổ tay"
+                  ></textarea>
+                </label>
+                <p class="clip-muted" id="clip-guide-preview" aria-live="polite"></p>
+                <button type="submit" class="nut">Nhập sổ tay</button>
+              </form>
+            </details>
+            <p id="clip-guide-empty" class="clip-muted">Chưa có sổ tay cho ngành này.</p>
+            <form class="clip-form" id="clip-guide-form" hidden>
+              <p class="clip-muted" id="clip-guide-info"></p>
+              <p class="clip-muted"
+                >Sổ tay hướng dẫn cách kể và dựng. Lịch và thời lượng lấy từ ngành hàng và Thiết lập
+                clip AI.</p
+              >
+              <label class="clip-apply"
+                ><input type="checkbox" name="apply" /> Dùng sổ tay khi tạo clip</label
+              >
+              <label
+                >Bộ dựng khi dùng sổ tay
+                <select class="o-nhap" name="renderer"></select>
+              </label>
+              <label
+                >Hướng dẫn dựng clip
+                <textarea
+                  class="o-nhap"
+                  name="text"
+                  rows="10"
+                  maxlength="18000"
+                  required
+                ></textarea>
+              </label>
+              <details open>
+                <summary>Hiệu ứng và bố cục</summary>
+                <div class="clip-grid2" id="clip-fx-fields"></div>
+              </details>
+              <div class="clip-actions">
+                <button class="nut chinh" type="submit">Lưu sổ tay</button>
+                <button class="nut" type="button" id="clip-style-reset">Xóa sổ tay</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+      <section id="clip-orders" hidden>
+        <div class="clip-section-head"><h2>Ra lệnh theo đợt</h2></div>
+        <div class="clip-order-layout">
+          <form class="clip-form clip-card" id="clip-order-form">
+            <label>Ngành hàng<select class="o-nhap" name="nganh" required></select></label>
+            <p class="clip-muted" id="clip-order-times"></p>
+            <label
+              >Yêu cầu cho lịch đăng
+              <textarea
+                name="text"
+                class="o-nhap"
+                rows="4"
+                maxlength="3000"
+                required
+                placeholder="Hôm nay làm một bài hướng dẫn chọn lốp xe, chỉ nhắc sản phẩm ở cuối. Các bài khác chia sẻ mẹo đạp xe."
+              ></textarea>
+            </label>
+            <label
+              >Link sản phẩm
+              <textarea
+                name="links"
+                class="o-nhap"
+                rows="2"
+                maxlength="3000"
+                placeholder="Dán link TikTok Shop, Shopee hoặc trang sản phẩm"
+              ></textarea>
+            </label>
+            <label
+              >Thông tin sản phẩm
+              <textarea
+                name="details"
+                class="o-nhap"
+                rows="2"
+                maxlength="2500"
+                placeholder="Tên, loại hàng, đặc điểm hoặc mục đích sử dụng"
+              ></textarea>
+            </label>
+            <label
+              >Ảnh sản phẩm
+              <input name="images" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+            </label>
+            <p class="clip-muted"
+              >AI chọn giờ trong các lượt chưa bắt đầu. Bạn có thể chỉ định ngày, giờ và số bài
+              trong câu lệnh.</p
+            >
+            <div class="clip-actions"
+              ><button class="nut chinh" type="submit">Gửi lệnh</button></div
+            >
+            <p id="clip-order-note" role="status" class="clip-muted"></p>
+          </form>
+          <section>
+            <div class="clip-section-head"><h3>Lệnh đã nhận</h3></div>
+            <div class="clip-list" id="clip-order-list"></div>
+          </section>
+        </div>
+      </section>
+      <section id="clip-history" hidden>
+        <div class="clip-section-head"><h2>Lịch sử tạo và đăng</h2></div>
+        <div id="clip-runs" class="clip-list"></div>
+      </section>
+      <section id="clip-schedule" hidden>
+        <div class="clip-section-head"><h2>Khung giờ làm clip hằng ngày</h2></div>
+        <p id="clip-schedule-date" class="clip-muted"></p>
+        <div id="clip-schedule-items" class="clip-list"></div>
+      </section>
+      <section id="clip-scripts" hidden>
+        <div class="clip-section-head"><h2>Kịch bản do AI viết</h2></div>
+        <div id="clip-script-items" class="clip-list"></div>
+      </section>
+      <section id="clip-channels" hidden>
+        <div class="clip-section-head"><h2>Kênh đã lưu</h2> </div>
+        <form id="clip-channel-form" class="clip-add-channel">
+          <label
+            >Hồ sơ
+            <select name="profile" class="o-nhap" required></select
+          ></label>
+          <label
+            >Nền tảng
+            <select name="platform" class="o-nhap">
+              <option value="tiktok">TikTok</option
+              ><option value="youtube">YouTube</option>
+              <option value="facebook">Facebook</option
+              ><option value="shopee">Shopee</option>
+            </select>
+          </label>
+          <button type="submit" class="nut">Thêm kênh</button>
+        </form>
+        <div id="clip-channel-list" class="clip-list"></div>
+      </section>
+      <dialog class="clip-dialog" id="clip-youtube-dialog" aria-labelledby="clip-youtube-title">
+        <form id="clip-youtube-form" class="clip-form" autocomplete="off">
+          <div class="clip-section-head">
+            <h2 id="clip-youtube-title">Kết nối YouTube bằng API</h2>
+            <button type="button" class="nut" data-clip-close>Đóng</button>
+          </div>
+          <p class="clip-muted"
+            >Dán bộ mã OAuth 2.0 do Google cấp để cho phép app đăng video. API key chỉ dùng để đọc
+            dữ liệu công khai.</p
+          >
+          <label
+            >Client ID
+            <input class="o-nhap" name="client_id" spellcheck="false" maxlength="2048" required
+          /></label>
+          <label
+            >Client Secret
+            <input class="o-nhap" name="client_secret" type="password" maxlength="2048" required
+          /></label>
+          <label
+            >Refresh Token
+            <input class="o-nhap" name="refresh_token" type="password" maxlength="2048" required
+          /></label>
+          <details class="clip-runtime clip-youtube-guide">
+            <summary>Hướng dẫn lấy thông tin API</summary>
+            <ol>
+              <li>
+                <a
+                  href="https://console.cloud.google.com/apis/library/youtube.googleapis.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Mở Google Cloud</a
+                >.
+                <span>Tạo hoặc chọn dự án rồi bật YouTube Data API v3.</span>
+              </li>
+              <li>
+                <span
+                  >Trong Google Auth Platform, thiết lập Branding và Audience. Nếu đang ở chế độ
+                  Testing, thêm email quản lý kênh vào Test users.</span
+                >
+              </li>
+              <li>
+                <span
+                  >Vào Clients, tạo OAuth client loại Web application. Dán địa chỉ dưới đây vào
+                  Authorized redirect URIs rồi sao chép Client ID và Client Secret.</span
+                >
+                <code>https://developers.google.com/oauthplayground</code>
+              </li>
+              <li>
+                <a
+                  href="https://developers.google.com/oauthplayground/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Mở OAuth 2.0 Playground</a
+                >.
+                <span
+                  >Bấm bánh răng, chọn Use your own OAuth credentials, điền Client ID và Client
+                  Secret. Giữ Access type là Offline.</span
+                >
+              </li>
+              <li>
+                <span
+                  >Dán cả hai quyền dưới đây vào Input your own scopes. Bấm Authorize APIs và cấp
+                  quyền cho đúng kênh YouTube.</span
+                >
+                <code
+                  >https://www.googleapis.com/auth/youtube.upload
+                  https://www.googleapis.com/auth/youtube.readonly</code
+                >
+              </li>
+              <li>
+                <span
+                  >Bấm Exchange authorization code for tokens, sao chép Refresh Token rồi dán cùng
+                  Client ID và Client Secret vào các ô trên.</span
+                >
+              </li>
+            </ol>
+            <p class="clip-muted"
+              >Nếu Audience là External và ứng dụng đang ở chế độ Testing, Refresh Token hết hạn sau
+              7 ngày.</p
+            >
+          </details>
+          <p class="clip-form-error" role="alert" hidden></p>
+          <div class="clip-actions"
+            ><button type="submit" class="nut chinh">Kiểm tra và lưu</button></div
+          >
+        </form>
+      </dialog>
+      <dialog class="clip-dialog" id="clip-industry-dialog" aria-labelledby="clip-industry-title">
+        <form id="clip-industry-form" class="clip-form">
+          <div class="clip-section-head"
+            ><h2 id="clip-industry-title">Ngành hàng</h2>
+            <button type="button" class="nut" data-clip-close>Đóng</button>
+          </div>
+          <label
+            >Tên ngành hàng
+            <input
+              class="o-nhap"
+              name="ten"
+              required
+              maxlength="250"
+              placeholder="Ví dụ Xe đạp và chạy bộ"
+            />
+          </label>
+          <div class="clip-grid2">
+            <label
+              >AI nghiên cứu và sáng tạo
+              <select name="ai" class="o-nhap">
+                <option value="chatgpt">ChatGPT</option
+                ><option value="claude">Claude</option>
+              </select></label
+            >
+            <label
+              >Skill animation
+              <select name="skill" class="o-nhap"></select
+            ></label>
+          </div>
+          <div class="clip-ytm-box">
+            <label
+              >Quy trình biên tập
+              <select name="nguon_bien_tap" class="o-nhap" aria-describedby="clip-editorial-help">
+                <option value="nhip-clip">Nhịp Clip AI (có sẵn)</option>
+                <option value="ytm">YouTube Machine (cần tài khoản AI Cộng)</option>
+              </select>
+            </label>
+            <p id="clip-editorial-help" class="clip-muted"
+              >Quy trình có sẵn dùng AI đã chọn và sổ tay ngành hàng.</p
+            >
+            <div id="clip-ytm-industry-connection" hidden>
+              <div class="clip-ytm-head">
+                <p class="clip-muted" data-ytm-status aria-live="polite">Đang kiểm tra kết nối…</p>
+                <button class="nut nho" type="button" data-ytm-login hidden>Kết nối YTM</button>
+              </div>
+            </div>
+          </div>
+          <label
+            >Góc triển khai và giọng văn
+            <textarea
+              class="o-nhap"
+              name="goc"
+              rows="3"
+              maxlength="1500"
+              placeholder="Ví dụ Mẹo thực tế cho người mới, giọng gần gũi"
+            ></textarea>
+          </label>
+          <label
+            >Giờ bắt đầu mỗi ngày
+            <input class="o-nhap" name="gio" placeholder="10:00, 12:00, 14:00, 19:00" />
+          </label>
+          <p class="clip-muted" id="clip-timezone-note"></p>
+          <fieldset>
+            <legend>Kênh xuất bản</legend><div id="clip-select-channels" class="clip-checks"></div>
+          </fieldset>
+          <div class="clip-switches">
+            <label><input type="checkbox" name="bat" /> Bật lịch ngành hàng</label>
+            <label><input type="checkbox" name="tu_dang" /> Tự đăng sau khi render</label>
+            <label
+              ><input type="checkbox" name="cho_duyet_greybox" /> Duyệt greybox trước khi xuất clip
+              3D</label
+            >
+          </div>
+          <p class="clip-form-error" role="alert" hidden></p>
+          <div class="clip-actions"
+            ><button class="nut chinh" type="submit">Lưu ngành hàng</button></div
+          >
+        </form>
+      </dialog>
+      <dialog class="clip-dialog" id="clip-settings-dialog" aria-labelledby="clip-settings-title">
+        <form id="clip-settings-form" class="clip-form">
+          <div class="clip-section-head"
+            ><h2 id="clip-settings-title">Thiết lập clip AI</h2>
+            <button type="button" class="nut" data-clip-close>Đóng</button>
+          </div>
+          <div class="clip-grid2">
+            <label
+              >Độ phân giải 9:16
+              <select name="do_phan_giai" class="o-nhap">
+                <option value="4k">4K · 2160 × 3840</option
+                ><option value="1440p">1440 × 2560</option>
+                <option value="1080p">1080 × 1920</option
+                ><option value="720p">720 × 1280</option>
+              </select></label
+            >
+            <label>Múi giờ IANA <input class="o-nhap" name="mui_gio" required /></label>
+            <label
+              >Từ (giây)
+              <input class="o-nhap" type="number" name="giay_tu" min="15" max="120" required
+            /></label>
+            <label
+              >Đến (giây)
+              <input class="o-nhap" type="number" name="giay_den" min="15" max="120" required
+            /></label>
+            <label>Mô hình ChatGPT <input class="o-nhap" name="chatgpt_model" required /></label>
+            <label
+              >Mức suy luận ChatGPT
+              <select class="o-nhap" name="chatgpt_effort">
+                <option value="xhigh">Extra High</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </label>
+            <label>Mô hình Claude <input class="o-nhap" name="claude_model" required /></label>
+          </div>
+          <details class="clip-runtime">
+            <summary>Bộ skill và giọng đọc tiếng Việt</summary>
+            <label
+              >Thư mục Animation Skills <input class="o-nhap" name="skill_root" required
+            /></label>
+            <label>Python của VieNeu <input class="o-nhap" name="voice_python" required /></label>
+            <label
+              >Thư mục mô hình VieNeu <input class="o-nhap" name="voice_cache" required
+            /></label>
+            <label>Giọng đọc <input class="o-nhap" name="voice" required /></label>
+            <label
+              >Thiết bị cho VieNeu
+              <select class="o-nhap" name="voice_device">
+                <option value="auto">Tự động, ưu tiên GPU</option>
+                <option value="cuda">Chỉ GPU NVIDIA</option>
+                <option value="cpu">Chỉ CPU</option>
+              </select>
+            </label>
+            <label>Thư mục FZ Poppins <input class="o-nhap" name="font_root" required /></label>
+          </details>
+          <details id="clip-ytm-settings">
+            <summary>Kết nối YouTube Machine</summary>
+            <p class="clip-muted"
+              >Chỉ kết nối nếu bạn chọn YouTube Machine trong quy trình biên tập của ngành hàng.</p
+            >
+            <p class="clip-muted" data-ytm-status aria-live="polite">Đang kiểm tra kết nối…</p>
+            <div class="clip-actions">
+              <button class="nut" type="button" data-ytm-login data-ytm-change hidden
+                >Kết nối YTM</button
+              >
+              <button class="nut" type="button" id="clip-ytm-refresh">Kiểm tra kết nối</button>
+              <a
+                class="nut"
+                href="https://github.com/DuongBaoNgocAI/youtube-machine#cài-đặt"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Hướng dẫn của tác giả</a
+              >
+            </div>
+          </details>
+          <p id="clip-runtime-status" class="clip-muted"></p>
+          <p class="clip-form-error" role="alert" hidden></p>
+          <div class="clip-actions"
+            ><button class="nut chinh" type="submit">Lưu thiết lập</button></div
+          >
+        </form>
+      </dialog>
+      <dialog
+        class="clip-dialog clip-dialog-wide"
+        id="clip-run-dialog"
+        aria-labelledby="clip-run-title"
+      >
+        <div class="clip-form">
+          <div class="clip-section-head"
+            ><h2 id="clip-run-title">Chi tiết clip</h2>
+            <button type="button" class="nut" data-clip-close>Đóng</button>
+          </div>
+          <div id="clip-run-detail"></div>
+        </div>
+      </dialog>
+      <dialog class="clip-dialog" id="clip-approve" aria-labelledby="clip-approve-title">
+        <form class="clip-form">
+          <div class="clip-section-head">
+            <h2 id="clip-approve-title">Duyệt và gửi đăng</h2>
+            <button class="nut" type="button" data-clip-close>Đóng</button>
+          </div>
+          <p id="clip-approve-topic"></p>
+          <p class="clip-muted" id="clip-approve-waiting" hidden
+            >Bản này đang chờ bạn duyệt hình ảnh.</p
+          >
+          <fieldset>
+            <legend>Kênh nhận clip</legend>
+            <div id="clip-approve-channels" class="clip-checks"></div>
+          </fieldset>
+          <p class="clip-form-error" role="alert" hidden></p>
+          <div class="clip-actions"
+            ><button class="nut chinh" type="submit">Xác nhận gửi đăng</button></div
+          >
+        </form>
+      </dialog>
+      <dialog class="clip-dialog" id="clip-feedback" aria-labelledby="clip-feedback-title">
+        <form class="clip-form">
+          <div class="clip-section-head">
+            <h2 id="clip-feedback-title">Chat góp ý</h2>
+            <button type="button" class="nut" data-clip-close>Đóng</button>
+          </div>
+          <p class="clip-muted" id="clip-feedback-topic"></p>
+          <div id="clip-feedback-thread" role="log" aria-live="polite"></div>
+          <label id="clip-feedback-scene"
+            >Cảnh cần sửa
+            <select class="o-nhap" name="scene"></select>
+          </label>
+          <textarea
+            class="o-nhap"
+            name="text"
+            aria-label="Góp ý cho AI"
+            rows="3"
+            maxlength="2000"
+            placeholder="Ví dụ, nền bị nhấp nháy. Giảm chi tiết phía sau và giữ nét ở vật đang cầm."
+            required
+          ></textarea>
+          <p class="clip-form-error" hidden></p>
+          <div class="clip-section-head">
+            <label class="clip-feedback-remember"
+              ><input type="checkbox" name="remember" checked /> Nhớ cho clip sau</label
+            >
+            <div class="clip-actions">
+              <button class="nut" id="clip-feedback-revise" type="button" hidden
+                >Dựng bản sửa</button
+              >
+              <button class="nut chinh" type="submit">Gửi</button>
+            </div>
+          </div>
+          <p class="clip-muted" id="clip-feedback-status" role="status"></p>
+        </form>
+      </dialog>
+    </main>
+    <script src="/web/clip-app.js" type="module"></script>
+  </body>
+</html>

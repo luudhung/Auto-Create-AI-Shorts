@@ -1,0 +1,40 @@
+# Personal settings, credentials and videos
+/data/
+/data-*/
+/videos/
+/videos-*/
+/app/data/
+/app/videos/
+/app/node_modules/
+.env
+.env.*
+!.env.example
+**/bi-mat.json
+**/thiet-bi.json
+**/trinh-duyet/
+**/channel-browser/
+**/webview2/
+**/nhat-ky*.txt
+**/cai-dat.json
+/app/config.local.json
+/outputs/
+/app/web/fonts/FZPoppins-*.ttf
+/app/tools/cartoon-3d-short/bed.opus
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Generated artifacts
+/desktop/build/
+/desktop/**/bin/
+/desktop/**/obj/
+*.log
+*.cam-bak
+*.tmp
+
+# Large binaries (>100MB GitHub limit) - download separately
+/node/
+/tooling/
+/app/tools/ffmpeg/
+/app/tools/clip-cli/node_modules/
